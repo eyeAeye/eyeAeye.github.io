@@ -3,3 +3,22 @@ languageCode = 'en-us'
 hasCJKLanguage = true
 title = 'iAi'
 theme = 'stack'
+
+[params.comments]
+  enabled = true
+  provider = 'giscus'
+
+[params.comments.giscus]
+  repo = 'eyeAeye/eyeAeye.github.io'
+  repoID = 'R_kgDONm65sw'
+  category = 'Announcements'
+  categoryID = 'DIC_kwDONm65s84DM9Dl'
+  mapping = 'pathname'
+  strict = 1
+  reactionsEnabled = 1
+  emitMetadata = 0
+  inputPosition = 'top'
+  lightTheme = 'light'
+  darkTheme = 'dark_dimmed'
+  lang = 'ko'
+  loading = 'lazy'
