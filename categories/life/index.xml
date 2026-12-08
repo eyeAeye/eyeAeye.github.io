@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Life on iAi</title><link>https://iai.or.kr/categories/life/</link><description>Recent content in Life on iAi</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Tue, 08 Dec 2026 16:01:36 +0900</lastBuildDate><atom:link href="https://iai.or.kr/categories/life/index.xml" rel="self" type="application/rss+xml"/><item><title>자원봉사용역 기부금, 회사 연말정산에 입력하기</title><link>https://iai.or.kr/posts/volunteer-service-donation-year-end-tax/</link><pubDate>Tue, 08 Dec 2026 16:01:36 +0900</pubDate><guid>https://iai.or.kr/posts/volunteer-service-donation-year-end-tax/</guid><description>&lt;p>이전에 연말정산을 하면서 기부금 하나를 입력하는 데 조금 헤맸다. 돈을 낸 기부가 아니라, 특별재난지역에서 복구 봉사를 한 시간을 금액으로 환산한 기부금이었다.&lt;/p>
+&lt;p>봉사활동을 한 기관에서 「&lt;strong>자원봉사용역 등에 대한 기부금확인서&lt;/strong>」를 보내주셨다. 확인서도 있고 금액도 적혀 있으니 입력만 하면 될 것 같았는데, 막상 회사 연말정산 시스템을 열고 나니 사업자등록번호에 무엇을 넣어야 하는지부터 막혔다. 찾아봐도 내 경우에 딱 맞는 설명을 찾기 어려웠다.&lt;/p>
+&lt;p>혹 비슷한 상황에서 헤매는 사람이 있을까 싶어, 내가 입력했던 방법을 남겨둔다. 해보니 너무 간단한 거였지만.&lt;/p>
+&lt;p>내가 받은 확인서 아래쪽에는 확인 기관명과 함께 ‘&lt;strong>확인자 고유번호&lt;/strong>’가 적혀 있었다.&lt;/p>
+&lt;p>이 고유번호를 회사 시스템의 사업자등록번호 입력란에 넣으니 기부금 내역을 등록할 수 있었다. 나처럼 사업자등록번호를 어디서 찾아야 하는지 막혔다면, 확인서 하단도 한번 살펴보면 좋겠다.&lt;/p>
+&lt;p>&lt;img src="https://iai.or.kr/post-assets/volunteer-service-donation-year-end-tax/static/volunteer-donation-tax/confirmation-redacted.png"
+loading="lazy"
+alt="기관명과 실제 고유번호를 검은색으로 가린 기부금확인서 하단"
+>&lt;/p>
+&lt;p>&lt;em>확인서 하단의 ‘확인자 고유번호’ 위치. 기관명과 실제 번호는 가렸다.&lt;/em>&lt;/p>
+&lt;p>번호가 인식되지 않거나 기관 정보가 다르게 나오면 확인서 발급기관이나 회사 연말정산 담당자에게 확인하는 편이 좋겠다.&lt;/p>
+&lt;h2 id="참고로-남겨두는-코드표">참고로 남겨두는 코드표
+&lt;/h2>&lt;p>내가 등록할 때 쓴 자료는 아니지만, 혹시 필요한 사람이 있을까 해서.&lt;/p>
+&lt;p>&lt;a class="link" href="https://iai.or.kr/post-assets/volunteer-service-donation-year-end-tax/static/volunteer-donation-tax/donation-organization-codes-2020.xlsx" >기부금단체코드표 엑셀 파일&lt;/a>도 함께 남겨둔다. &lt;strong>이 파일은 2020년 기준의 과거 자료다.&lt;/strong>&lt;/p>
+&lt;p>파일 첫 시트의 설명을 보면, 기부금단체가 연말정산간소화 서비스에 기부금 자료를 제출할 때 사용하는 단체 코드표다. 기관의 고유번호를 찾는 표와는 다르니, 용도와 기준 연도를 확인해서 보면 좋겠다.&lt;/p>
+&lt;p>아무튼 핵심은 &lt;strong>특별재난지역 복구 봉사 확인서를 받아 회사 연말정산에 입력할 때, 내 경우에는 확인서 하단의 ‘확인자 고유번호’로 등록할 수 있었다.&lt;/strong> 끝!&lt;/p></description></item></channel></rss>
