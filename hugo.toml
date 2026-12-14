@@ -4,6 +4,9 @@ hasCJKLanguage = true
 title = 'iAi'
 theme = 'stack'
 
+[params]
+  favicon = '/images/iai-avatar-ink.png'
+
 [params.comments]
   enabled = true
   provider = 'giscus'
