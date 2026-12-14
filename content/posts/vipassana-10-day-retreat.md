@@ -19,7 +19,7 @@ categories = ["Life"]
 
 그래도 7월에도 미뤘는데 이번에도 미루면 도대체 언제 가나 싶었다. 지금 안 가면 내년이다. 신청할 때는 분명 꼭 가겠다는 생각으로 신청했는데, 지금 충동적으로 그 결심을 부정하고 싶진 않았다. 그리고 이런식으로 가지 않는건 누구에게 말해도 부끄러운 모습. 그래서 출발하는 날 아침까지 붙잡고 있던 일을 그냥 때려치우고 짐을 싸기 시작했다. 그 와중에 캐리어 비밀번호를 까먹어서 그걸 핑계로 또 안 갈 뻔했다. 하하.
 
-![옷과 양말이 삐져나온 캐리어 앞에서 자물쇠 번호를 잊어 당황한 화자](/post-assets/vipassana-10-day-retreat/static/images/vipassana-10-day-retreat/leaving-home-comic.png)
+![캐리어](/post-assets/vipassana-10-day-retreat/static/images/vipassana-10-day-retreat/leaving-home-comic.png)
 
 ## 담마코리아 가는 버스
 
@@ -37,7 +37,7 @@ categories = ["Life"]
 
 오래 앉아 있으니 다리만 아픈 게 아니었다. 허리가 굽거나 고개가 앞으로 나오면 목이랑 어깨가 금세 뻐근했다. 한 번 쌓인 데미지가 쉬는 시간 한 번으로 다 풀리지도 않고. 그래서 쉴 때마다 뻐근한 데를 열심히 주무르고, 물품 보관실에 있던 쿠션으로 높이도 다양하게 조절해보고, 이렇게도 앉아 보고 저렇게도 앉아 보고, 양반다리도 해보고, 반가부좌도 해보고, 다리 앞뒤 순서도 바꿔보고. 좀 편한 조합을 찾으면 명상홀에서도 써 보고. 숙소에 전기장판이 있어서 다리도 한 번씩 따뜻하게 찜질했다. ‘쉬는 시간에 뭐 하지?’ 싶었던 건 정말 잠깐이었다.
 
-![쉬는 시간에 편하게 앉았다가 어깨를 주무르며 방석 높이를 맞추는 화자의 두 컷 삽화](/post-assets/vipassana-10-day-retreat/static/images/vipassana-10-day-retreat/meditation-break.png)
+![쉬는 시간](/post-assets/vipassana-10-day-retreat/static/images/vipassana-10-day-retreat/meditation-break.png)
 
 다리가 아프기 시작하면 명상이고 뭐고 다리 생각만 난다. 처음부터 나한테 맞는 자세를 좀 찾아뒀으면 덜 고생했을 것 같다. 오래 앉기 힘들면 자세를 바꿔도 되는 시간에 주저 말고 바꾸자. 처음엔 부스럭거리는 소리가 신경 쓰일 수 있는데, 내가 있을 때는 날이 갈수록 명상홀에 오는 사람이 줄었다. 나중에는 그 부스럭 소리도 좀 반가웠다. 옆에서 누군가 함께 수행하고 있다는 것만으로도 힘이 되더라. 나는 그랬음.
 
@@ -53,7 +53,7 @@ categories = ["Life"]
 
 그리고 마지막날 저녁 법문 시간에, 와우 천둥 번개가 엄청 쳐서 드라마틱 했다. 영상도 막 깜빡깜빡 하고. 숙소로 돌아오는 길에 번개가 하늘을 환하게 밝혔는데, 뭔가 '지혜로 번뇌를 끊어라!' '지혜의 광명으로 마음을 밝혀라' 이렇게 외치면서 세상이 날 축복해주는 것 같았다. 그래서 비도 살짝 맞으면서, 순간 순간 밝아지는 하늘을 좀 바라보다가 마지막 날을 마무리했다.
 
-![소나무와 옅은 산 능선 아래, 담마코리아를 떠나며 주황색 캐리어를 끄는 작은 인물](/post-assets/vipassana-10-day-retreat/static/images/vipassana-10-day-retreat/leaving-dhamma-korea-ink-wide.png)
+![센터를 떠나는 길](/post-assets/vipassana-10-day-retreat/static/images/vipassana-10-day-retreat/leaving-dhamma-korea-ink-wide.png)
 
 아무튼 이번 후기는 여기까지. 10일 동안 배운 것들이랑 아직 남은 의문은 따로 글로 정리해 보고 싶다. 나처럼 ‘갈까 말까’ 하면서 인터넷에서 누군가의 후기를 찾고 있을 분들께 이 글을 남긴다. 어서 빨리 신청하시길. 제발!
 
