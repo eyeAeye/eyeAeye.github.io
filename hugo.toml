@@ -22,3 +22,8 @@ theme = 'stack'
   darkTheme = 'dark_dimmed'
   lang = 'ko'
   loading = 'lazy'
+
+[params.sidebar.avatar]
+  enabled = true
+  local = false
+  src = '/images/iai-avatar-ink.png'
