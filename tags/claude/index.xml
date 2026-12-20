@@ -1,0 +1,386 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>Claude on iAi</title><link>https://iai.or.kr/tags/claude/</link><description>Recent content in Claude on iAi</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 20 Dec 2026 15:52:18 +0900</lastBuildDate><atom:link href="https://iai.or.kr/tags/claude/index.xml" rel="self" type="application/rss+xml"/><item><title>LLM 모델 비교: 1단계 벤치마크 (2026-12-20 기준)</title><link>https://iai.or.kr/posts/llm-benchmark-stage-one/</link><pubDate>Sun, 20 Dec 2026 15:52:18 +0900</pubDate><guid>https://iai.or.kr/posts/llm-benchmark-stage-one/</guid><description>&lt;p>내가 주로 사용하는 모델들을 기준으로 한 벤치마크.&lt;/p>
+&lt;ul>
+&lt;li>GPT는 6.1 이하 버전: 사용량 문제 때문에 아직 6.2 이후 버전은 거의 사용하지 않고 있다.&lt;/li>
+&lt;/ul>
+&lt;p>그럼 우선 결론부터.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>유형&lt;/th>
+&lt;th>구분&lt;/th>
+&lt;th>모델·추론 수준&lt;/th>
+&lt;th style="text-align: right">점수 /100&lt;/th>
+&lt;th style="text-align: right">시간 초&lt;/th>
+&lt;th style="text-align: right">총 토큰&lt;/th>
+&lt;th style="text-align: right">API USD&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>성능&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Sol High&lt;/td>
+&lt;td style="text-align: right">97.24&lt;/td>
+&lt;td style="text-align: right">394.2&lt;/td>
+&lt;td style="text-align: right">237,860.0&lt;/td>
+&lt;td style="text-align: right">0.5832&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Fable 5.2 Medium&lt;/td>
+&lt;td style="text-align: right">97.28&lt;/td>
+&lt;td style="text-align: right">344.7 (0.9배 · 빠름)&lt;/td>
+&lt;td style="text-align: right">247,261.0&lt;/td>
+&lt;td style="text-align: right">2.9123 (5.0배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Value Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 High&lt;/td>
+&lt;td style="text-align: right">97.47 (+0.2점)&lt;/td>
+&lt;td style="text-align: right">406.5 (1.0배 · 비슷함)&lt;/td>
+&lt;td style="text-align: right">255,961.5&lt;/td>
+&lt;td style="text-align: right">0.9358 (1.6배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Terra High&lt;/td>
+&lt;td style="text-align: right">97.56&lt;/td>
+&lt;td style="text-align: right">137.3&lt;/td>
+&lt;td style="text-align: right">227,192.5&lt;/td>
+&lt;td style="text-align: right">0.2233&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">95.95 (-1.6점)&lt;/td>
+&lt;td style="text-align: right">270.7 (2.0배 · 느림)&lt;/td>
+&lt;td style="text-align: right">237,739.5&lt;/td>
+&lt;td style="text-align: right">0.4163 (1.9배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비 극한&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6 Luna High&lt;/td>
+&lt;td style="text-align: right">93.25&lt;/td>
+&lt;td style="text-align: right">274.6&lt;/td>
+&lt;td style="text-align: right">222,905.5&lt;/td>
+&lt;td style="text-align: right">0.0259&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">95.95 (+2.7점)&lt;/td>
+&lt;td style="text-align: right">270.7 (1.0배 · 비슷함)&lt;/td>
+&lt;td style="text-align: right">237,739.5&lt;/td>
+&lt;td style="text-align: right">0.4163 (16.1배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>더 자세한 비교.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>유형&lt;/th>
+&lt;th>구분&lt;/th>
+&lt;th>모델·추론 수준&lt;/th>
+&lt;th style="text-align: right">점수 /100&lt;/th>
+&lt;th style="text-align: right">시간 초&lt;/th>
+&lt;th style="text-align: right">총 토큰&lt;/th>
+&lt;th style="text-align: right">API USD&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>높은 추론〔T1〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Terra High&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">16.1&lt;/td>
+&lt;td style="text-align: right">15,195.0&lt;/td>
+&lt;td style="text-align: right">0.0153&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Fable 5.2 Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">60.1 (3.7배 · 느림)&lt;/td>
+&lt;td style="text-align: right">10,788.0&lt;/td>
+&lt;td style="text-align: right">0.2766 (18.1배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Value Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">58.1 (3.6배 · 느림)&lt;/td>
+&lt;td style="text-align: right">11,276.0&lt;/td>
+&lt;td style="text-align: right">0.0811 (5.3배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>중간 추론〔T2〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Terra High&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">9.5&lt;/td>
+&lt;td style="text-align: right">14,211.5&lt;/td>
+&lt;td style="text-align: right">0.0120&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Fable 5.2 Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">22.9 (2.4배 · 느림)&lt;/td>
+&lt;td style="text-align: right">6,412.5&lt;/td>
+&lt;td style="text-align: right">0.0950 (7.9배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Value Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">95.0 (-5.0점)&lt;/td>
+&lt;td style="text-align: right">18.4 (1.9배 · 느림)&lt;/td>
+&lt;td style="text-align: right">5,113.5&lt;/td>
+&lt;td style="text-align: right">0.0251 (2.1배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>낮은 추론〔T3〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6 Luna Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">6.9&lt;/td>
+&lt;td style="text-align: right">12,061.0&lt;/td>
+&lt;td style="text-align: right">0.0010&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 High&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">4.2 (0.6배 · 빠름)&lt;/td>
+&lt;td style="text-align: right">3,024.0&lt;/td>
+&lt;td style="text-align: right">0.0062 (6.1배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가이드 기반 코딩〔T4〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Terra Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">15.4&lt;/td>
+&lt;td style="text-align: right">13,831.5&lt;/td>
+&lt;td style="text-align: right">0.0105&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">16.1 (1.0배 · 비슷함)&lt;/td>
+&lt;td style="text-align: right">5,486.5&lt;/td>
+&lt;td style="text-align: right">0.0266 (2.5배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>결과 리뷰〔T5〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">13.8&lt;/td>
+&lt;td style="text-align: right">4,493.5&lt;/td>
+&lt;td style="text-align: right">0.0174&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (GPT)&lt;/td>
+&lt;td>GPT‑6.1 Sol High&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">37.7 (2.7배 · 느림)&lt;/td>
+&lt;td style="text-align: right">15,685.5&lt;/td>
+&lt;td style="text-align: right">0.0469 (2.7배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>매우 높은 추론 — Design〔T6〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Terra High&lt;/td>
+&lt;td style="text-align: right">92.4&lt;/td>
+&lt;td style="text-align: right">32.9&lt;/td>
+&lt;td style="text-align: right">17,002.0&lt;/td>
+&lt;td style="text-align: right">0.0199&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Fable 5.2 Medium&lt;/td>
+&lt;td style="text-align: right">92.4&lt;/td>
+&lt;td style="text-align: right">90.8 (2.8배 · 느림)&lt;/td>
+&lt;td style="text-align: right">15,931.5&lt;/td>
+&lt;td style="text-align: right">0.3661 (18.4배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Value Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">90.9 (-1.5점)&lt;/td>
+&lt;td style="text-align: right">74.9 (2.3배 · 느림)&lt;/td>
+&lt;td style="text-align: right">15,564.5&lt;/td>
+&lt;td style="text-align: right">0.1093 (5.5배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>매우 높은 추론 — Audit〔T7〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Sol Medium&lt;/td>
+&lt;td style="text-align: right">97.2&lt;/td>
+&lt;td style="text-align: right">42.1&lt;/td>
+&lt;td style="text-align: right">17,177.5&lt;/td>
+&lt;td style="text-align: right">0.0452&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 High&lt;/td>
+&lt;td style="text-align: right">97.2&lt;/td>
+&lt;td style="text-align: right">104.0 (2.5배 · 느림)&lt;/td>
+&lt;td style="text-align: right">19,981.5&lt;/td>
+&lt;td style="text-align: right">0.1517 (3.4배 · 비쌈)&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>긴 컨텍스트〔T8〕&lt;/td>
+&lt;td>Best&lt;/td>
+&lt;td>GPT‑6.1 Terra Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">13.6&lt;/td>
+&lt;td style="text-align: right">123,670.5&lt;/td>
+&lt;td style="text-align: right">0.1193&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>&lt;/td>
+&lt;td>Alternative (Claude)&lt;/td>
+&lt;td>Claude Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">27.7 (2.0배 · 느림)&lt;/td>
+&lt;td style="text-align: right">178,843.0&lt;/td>
+&lt;td style="text-align: right">0.0583 (0.5배 · 저렴)&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>이 아래부터는 더 자세한 설명과 잡설. 벤치마크 전체 내용을 보고 싶으면 글 가장 아래로.&lt;/p>
+&lt;h2 id="이거-왜-함">이거 왜 함?
+&lt;/h2>&lt;p>평소 GPT-6.1 Sol High 이상을 쓰면 어느 정도 적당한 대답이 나오길래, 6.1 Sol High를 최소한의 기준으로 보고 LLM을 써 오고 있었다(Claude는 Opus 5.5 High). 그런데 모델 사용 관련해서 &amp;ldquo;Luna도 나쁘지 않다던데?&amp;rdquo; 라는 말을 듣고 생각해 보니 사실 내가 하는 작업에도 낮은 성능의 LLM으로도 충분한 것들이 많이 있었다.&lt;/p>
+&lt;p>그리고 Claude와 GPT 사이에 작업을 넘길 때, 모델 매칭을 어떻게 해줘야 하나 고민이 있긴 했지만, 그냥 오답률이 낮은 두 모델을 고정 사용함으로써 해결하고 있었다.&lt;/p>
+&lt;p>그래서 이번 기회에 한 번 벤치마크를 해보기로. 벤치마크를 안 한 이유는 귀찮아서였지만, 생각해 보니 LLM에게 시키면 되는 거잖아&amp;hellip;!&lt;/p>
+&lt;h2 id="문제-선정과-비교-방법">문제 선정과 비교 방법
+&lt;/h2>&lt;h3 id="문제-선정">문제 선정
+&lt;/h3>&lt;p>내가 실제로 진행하고 있는 프로젝트에서, git history와 작업 기록을 참고하여 몇 가지 유형의 문제를 뽑아 달라고 요청한 후, 벤치마크를 한 번 돌려보고 변별력을 높이고 싶은 문제에 대해서는 더 변별력 높은 문제를 만들어 달라고 요청. 그리고 작업하다 보면 굉장히 긴 컨텍스트와 마주칠 때가 한 번씩 있기 때문에, 이것도 추가.&lt;/p>
+&lt;p>문제는 GPT-6.2 Sol Extra High로 만들었다. 문제를 만드는 데 얼마나 토큰이 들어갈지 몰라서 최상위 모델은 사용하기 조금 껄끄러워서 이렇게 했는데, 만들고 나니 생각보다 토큰 소모는 크지 않아서 조금 더 공격적으로 했어도 큰 문제는 없었을 것 같다.&lt;/p>
+&lt;p>참고로 실제로 진행 중인 프로젝트 내용을 이용한 부작용으로, Opus 5.5의 경우는 Claude 정책에 따라 처리를 거부해서 몇몇 테스트에서는 결과가 빠져 있다.&lt;/p>
+&lt;h3 id="비교-방법">비교 방법
+&lt;/h3>&lt;p>Codex를 이용해서 해당하는 모델의 agent를 호출하여 문제를 내서 답변을 받고 채점.&lt;/p>
+&lt;ol>
+&lt;li>모델별로 2번씩 테스트. (대부분 결과가 잘 재현돼서 토큰을 아끼기 위해 횟수를 늘리지는 않았다 🥲)&lt;/li>
+&lt;li>추가적으로, 방금 한 답변을 검토해서 정정하도록 추가 프롬프트를 넣은 답변도 받았다.&lt;/li>
+&lt;/ol>
+&lt;p>&lt;code>당신이 앞서 제출한 답변을 스스로 한 번 더 검토하라. 원문 자료와 요구사항으로 돌아가 계산, 근거의 시점과 적용 범위, 누락, 모순, 경계값, 재현성을 확인하고 필요한 부분을 고쳐라. 검토 결과를 반영한 최종 답변 전체만 제출하라. 원래의 언어·형식·분량 제한을 그대로 지켜라. 채점표·정답·외부 도구·다른 모델의 답안은 제공되지 않는다. 도구를 호출하지 마라.&lt;/code>&lt;/p>
+&lt;h2 id="의외의-결과들">의외의 결과들
+&lt;/h2>&lt;ol>
+&lt;li>저성능 모델의 경우 단순 코딩 쪽에서만 활용 가능할 거라고 생각했는데, 의외로 단순한 문제를 푸는 데는 문제가 없었다.&lt;/li>
+&lt;li>자기검토는 효과가 없거나 오히려 악화시키는 경우도 있다. 결과가 향상되는 경우는 소수.&lt;/li>
+&lt;li>긴 컨텍스트를 읽는 데 있어서, 상위 모델과 하위 모델에 큰 차이가 있을 거라고 생각했는데, 내가 예상했던 차이에 비해 거의 없는 것이나 다름 없었다.&lt;/li>
+&lt;/ol>
+&lt;h2 id="다음-계획">다음 계획
+&lt;/h2>&lt;ol>
+&lt;li>실제로 사용하고 싶은 모델들을 선택해서 문제를 조금 더 추가해서 테스트해 보기.&lt;/li>
+&lt;li>다른 모델들 사이에 작업을 효율적으로 넘기는 방법 생각해 보기.&lt;/li>
+&lt;li>실제 업무를 위한 최적의 조합과 구현방법 생각해 보기.&lt;/li>
+&lt;/ol>
+&lt;p>등등을 기반으로 벤치마크를 몇 번 더 할 것 같다. (맞춤법 이게 맞나&amp;hellip;? 몇 번 더 할 것!)&lt;/p>
+&lt;p>그래서 이번 글은 &amp;lsquo;1단계 벤치마크&amp;rsquo;가 되었다.&lt;/p>
+&lt;h2 id="문제들에-관한-더-많은-정보">문제들에 관한 더 많은 정보
+&lt;/h2>&lt;p>길이는 지시문과 문제에 포함된 자료를 합한 크기. 글자 수는 줄바꿈을 포함한 유니코드 문자 수, 바이트 수는 UTF-8 기준.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>문제&lt;/th>
+&lt;th>유형&lt;/th>
+&lt;th>간단한 설명&lt;/th>
+&lt;th style="text-align: right">지시문·자료 합계 (글자)&lt;/th>
+&lt;th style="text-align: right">지시문·자료 합계 (바이트)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>T1&lt;/td>
+&lt;td>높은 추론&lt;/td>
+&lt;td>여러 비교 결과와 지표가 서로 다른 방향을 가리킬 때, 정해진 판정 기준에 따라 결론을 내리고 추가 대조 방법을 제안&lt;/td>
+&lt;td style="text-align: right">1,280&lt;/td>
+&lt;td style="text-align: right">2,424&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T2&lt;/td>
+&lt;td>중간 추론&lt;/td>
+&lt;td>기존 계산식과 새로운 계산식을 같은 자료에 적용해 기준 통과 여부가 어떻게 바뀌는지 확인하고 해석의 한계를 설명&lt;/td>
+&lt;td style="text-align: right">662&lt;/td>
+&lt;td style="text-align: right">1,271&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T3&lt;/td>
+&lt;td>낮은 추론&lt;/td>
+&lt;td>여러 작업의 상태표에서 값을 추출하고 남은 작업량과 완료율을 계산해 지정된 JSON 형식으로 변환&lt;/td>
+&lt;td style="text-align: right">632&lt;/td>
+&lt;td style="text-align: right">900&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T4&lt;/td>
+&lt;td>가이드 기반 코딩&lt;/td>
+&lt;td>입력 형식·검증 조건·계산 규칙·오류 처리 방식이 정해진 명세를 읽고 실행 가능한 프로그램 작성&lt;/td>
+&lt;td style="text-align: right">1,085&lt;/td>
+&lt;td style="text-align: right">1,909&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T5&lt;/td>
+&lt;td>결과 리뷰&lt;/td>
+&lt;td>주어진 요구사항과 코드 일부를 대조해 잘못된 계산이나 누락을 찾고, 수정 방향과 오류를 드러낼 사례 제시&lt;/td>
+&lt;td style="text-align: right">1,249&lt;/td>
+&lt;td style="text-align: right">1,841&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T6&lt;/td>
+&lt;td>매우 높은 추론 — Design&lt;/td>
+&lt;td>여러 목표를 함께 충족해야 하는 설계에서 제한된 자료와 조건을 고려해 구성 요소·평가 방법·검증의 한계를 제안&lt;/td>
+&lt;td style="text-align: right">3,455&lt;/td>
+&lt;td style="text-align: right">7,072&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T7&lt;/td>
+&lt;td>매우 높은 추론 — Audit&lt;/td>
+&lt;td>시간이 다른 작업 기록과 상충하는 평가 결과를 대조하고, 제한된 예산 안에서 판단과 재평가 계획을 검토&lt;/td>
+&lt;td style="text-align: right">4,017&lt;/td>
+&lt;td style="text-align: right">8,027&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T8&lt;/td>
+&lt;td>긴 컨텍스트&lt;/td>
+&lt;td>긴 문서와 작업 기록에서 질문에 맞는 근거를 찾고, 서로 다른 시점과 적용 조건을 구분해 답변과 출처를 제시&lt;/td>
+&lt;td style="text-align: right">241,830&lt;/td>
+&lt;td style="text-align: right">373,191&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="모델별유형별-벤치마크-결과">모델별·유형별 벤치마크 결과
+&lt;/h2>&lt;iframe src="https://iai.or.kr/post-assets/llm-benchmark-stage-one/static/llm-benchmark-stage-one/dashboard.html" title="LLM 벤치마크 대시보드" loading="lazy" scrolling="no" style="display:block;width:100%;height:900px;border:0;overflow:hidden">&lt;/iframe>
+&lt;script>
+(() => {
+const frame = document.currentScript.previousElementSibling;
+window.addEventListener("message", (event) => {
+if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+const { type, height } = event.data || {};
+if (type !== "llm-benchmark-height" || typeof height !== "number" || !Number.isFinite(height) || height &lt; 0 || height > 100032) return;
+frame.style.height = Math.ceil(height) + "px";
+});
+})();
+&lt;/script>
+&lt;p>&lt;a class="link" href="https://iai.or.kr/post-assets/llm-benchmark-stage-one/static/llm-benchmark-stage-one/dashboard.html" >대시보드 전체 화면으로 열기&lt;/a>&lt;/p></description></item></channel></rss>
