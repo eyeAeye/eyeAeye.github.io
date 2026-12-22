@@ -1,0 +1,21 @@
+{{ $page := . }}
+{{ with .GetTerms "series" }}
+{{ with index . 0 }}
+  {{ $series := . }}
+  {{ $pages := sort (where .Pages "Draft" false) "Params.series_order" "asc" }}
+  {{ if gt (len $pages) 0 }}
+    <nav aria-label="시리즈 탐색" class="related-content--wrapper">
+      <h2 class="section-title">{{ $series.Title }}</h2>
+      <p><a href="{{ $series.RelPermalink }}">시리즈 전체 보기</a>
+      {{ $latest := index $pages (sub (len $pages) 1) }}
+      · <a href="{{ $latest.RelPermalink }}">최신 글</a></p>
+      {{ range $i, $item := $pages }}
+        {{ if eq $item.RelPermalink $page.RelPermalink }}
+          <p>{{ if gt $i 0 }}{{ $prev := index $pages (sub $i 1) }}<a href="{{ $prev.RelPermalink }}">← 이전 글: {{ $prev.Title }}</a>{{ end }}
+          {{ if lt (add $i 1) (len $pages) }}{{ $next := index $pages (add $i 1) }}<a href="{{ $next.RelPermalink }}">다음 글: {{ $next.Title }} →</a>{{ end }}</p>
+        {{ end }}
+      {{ end }}
+    </nav>
+  {{ end }}
+{{ end }}
+{{ end }}

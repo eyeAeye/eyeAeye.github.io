@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="article-list--compact">
+  <h1>{{ .Title }}</h1>
+  {{ $pages := sort (where .Pages "Draft" false) "Params.series_order" "asc" }}
+  {{ $seen := slice }}
+  {{ range $pages }}
+    {{ if or (eq (printf "%T" .Params.series_order) "string") (not (findRE `^[1-9][0-9]*$` (printf "%v" .Params.series_order))) }}{{ errorf "series_order must be a positive integer: %s" .File.Path }}{{ end }}
+    {{ if in $seen .Params.series_order }}{{ errorf "duplicate series_order: %v" .Params.series_order }}{{ end }}
+    {{ $seen = $seen | append .Params.series_order }}
+    <article><h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2></article>
+  {{ end }}
+</section>
+{{ partialCached "footer/footer" . }}
+{{ end }}

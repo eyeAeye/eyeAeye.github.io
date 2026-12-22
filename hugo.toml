@@ -30,3 +30,8 @@ theme = 'stack'
   enabled = true
   local = false
   src = '/images/iai-avatar-ink.png'
+
+[taxonomies]
+  category = "categories"
+  tag = "tags"
+  series = "series"
