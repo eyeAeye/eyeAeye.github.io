@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>벤치마크 on iAi</title><link>https://iai.or.kr/tags/%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC/</link><description>Recent content in 벤치마크 on iAi</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 20 Dec 2026 15:52:18 +0900</lastBuildDate><atom:link href="https://iai.or.kr/tags/%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC/index.xml" rel="self" type="application/rss+xml"/><item><title>LLM 모델 비교: 1단계 벤치마크 (2026-12-20 기준)</title><link>https://iai.or.kr/posts/llm-benchmark-stage-one/</link><pubDate>Sun, 20 Dec 2026 15:52:18 +0900</pubDate><guid>https://iai.or.kr/posts/llm-benchmark-stage-one/</guid><description>&lt;p>내가 주로 사용하는 모델들을 기준으로 한 벤치마크.&lt;/p>
 &lt;ul>
-&lt;li>GPT는 6.1 이하 버전: 사용량 문제 때문에 아직 6.2 이후 버전이나 Astra 모델은 거의 사용하지 않고 있다.&lt;/li>
+&lt;li>GPT는 6.1 이하 버전: 사용량 문제 때문에 아직 6.2 이후·Astra 모델은 거의 사용하지 않고 있다.&lt;/li>
 &lt;/ul>
 &lt;p>그럼 우선 결론부터.&lt;/p>
 &lt;table>
