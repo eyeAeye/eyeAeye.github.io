@@ -3,6 +3,14 @@
 # Exit script if any command fails
 set -e
 
+# Files are shared across devices by cloud storage, but each device's Git HEAD is not.
+# Move HEAD to origin first (working tree untouched). Skipped where the guard is not installed.
+sync_python=$(git config --local --get blogsync.python || true)
+sync_script=$(git config --local --get blogsync.script || true)
+if [ -n "$sync_python" ] && [ -n "$sync_script" ]; then
+  "$sync_python" "$sync_script" sync --repo . --repo public
+fi
+
 echo "⚡ Building Hugo site..."
 hugo --minify
 echo "✅ Build complete!"

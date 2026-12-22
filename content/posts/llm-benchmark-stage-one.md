@@ -4,11 +4,13 @@ draft = false
 slug = "llm-benchmark-stage-one"
 tags = ["LLM", "벤치마크", "GPT", "Claude"]
 categories = ["AI"]
+series = ["LLM Benchmark"]
+series_order = 1
 date = "2026-12-20T15:52:18+09:00"
 +++
 
 내가 주로 사용하는 모델들을 기준으로 한 벤치마크.
-- GPT는 6.1 이하 버전: 사용량 문제 때문에 아직 6.2 이후 버전은 거의 사용하지 않고 있다.
+- GPT는 6.1 이하 버전: 사용량 문제 때문에 아직 6.2 이후 버전이나 Astra 모델은 거의 사용하지 않고 있다.
 
 그럼 우선 결론부터.
 
