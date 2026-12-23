@@ -1,4 +1,538 @@
-<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>벤치마크 on iAi</title><link>https://iai.or.kr/tags/%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC/</link><description>Recent content in 벤치마크 on iAi</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Sun, 20 Dec 2026 15:52:18 +0900</lastBuildDate><atom:link href="https://iai.or.kr/tags/%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC/index.xml" rel="self" type="application/rss+xml"/><item><title>LLM 모델 비교: 1단계 벤치마크 (2026-12-20 기준)</title><link>https://iai.or.kr/posts/llm-benchmark-stage-one/</link><pubDate>Sun, 20 Dec 2026 15:52:18 +0900</pubDate><guid>https://iai.or.kr/posts/llm-benchmark-stage-one/</guid><description>&lt;p>내가 주로 사용하는 모델들을 기준으로 한 벤치마크.&lt;/p>
+<?xml version="1.0" encoding="utf-8" standalone="yes"?><rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>벤치마크 on iAi</title><link>https://iai.or.kr/tags/%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC/</link><description>Recent content in 벤치마크 on iAi</description><generator>Hugo -- gohugo.io</generator><language>en-us</language><lastBuildDate>Thu, 24 Dec 2026 00:00:24 +0900</lastBuildDate><atom:link href="https://iai.or.kr/tags/%EB%B2%A4%EC%B9%98%EB%A7%88%ED%81%AC/index.xml" rel="self" type="application/rss+xml"/><item><title>LLM Model Routing: 2단계 벤치마크 (2026-12-22 기준)</title><link>https://iai.or.kr/posts/llm-benchmark-stage-two/</link><pubDate>Thu, 24 Dec 2026 00:00:24 +0900</pubDate><guid>https://iai.or.kr/posts/llm-benchmark-stage-two/</guid><description>&lt;p>&lt;a class="link" href="https://iai.or.kr/posts/llm-benchmark-stage-one/" >1단계 벤치마크&lt;/a> 결과를 바탕으로, 작업 유형마다 효율적인 모델을 골라 쓰면 어떨까? 당연히 좋을 것 같지만, 한 세션에서 반복적인 호출을 하는 게 캐싱(caching) 덕분에 가격 면에서 유리하기 때문에 직접 비교해 보고 싶었다.&lt;/p>
+&lt;p>1단계 벤치마크에서 달라진 점&lt;/p>
+&lt;ul>
+&lt;li>변별성을 높인 문제를 추가.&lt;/li>
+&lt;li>긴 컨텍스트를 다루던 T8의 경우 변별성이 없어서 컨텍스트를 압축하고 일반 문제로 추가.&lt;/li>
+&lt;li>모델은 1단계에서 추천 모델 중에 고름 (최고 성능 모델은 빼고 가성비 대안으로 선택).&lt;/li>
+&lt;li>로컬 모델이 추가됐다. Luna 작업 대신 Qwen을 써보기로 하고, 문제 유형 판단에는 Clef-Flash를 써보기로 했다.
+&lt;ul>
+&lt;li>&lt;a class="link" href="https://ollama.com/orcarouter/Qwen3.8-27B-Uncensored:q4_K_M" target="_blank" rel="noopener"
+>Qwen3.8:q4_K_M&lt;/a>&lt;/li>
+&lt;li>&lt;a class="link" href="https://huggingface.co/ggml-org/Clef-Flash-GGUF" target="_blank" rel="noopener"
+>Clef-Flash&lt;/a> (또한 q4_K_M)&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;/ul>
+&lt;p>비교 대상 모델 구성&lt;/p>
+&lt;ul>
+&lt;li>성능 픽: GPT-6.1 Sol high&lt;/li>
+&lt;li>가성비 픽: GPT-6.1 Terra high (Claude는 Sonnet 5.5 Medium)&lt;/li>
+&lt;li>분배 구성
+&lt;ul>
+&lt;li>(A) 문제 유형 판단은 Clef + 1단계 벤치마크 결과를 바탕으로 문제별 추천 모델.&lt;/li>
+&lt;li>(B) 판단은 Clef + 쉬운 문제는 Qwen 사용.&lt;/li>
+&lt;li>(C) 판단은 Luna Medium + 나머지는 추천 모델.&lt;/li>
+&lt;li>(D) 판단은 Luna Medium + 쉬운 문제는 Qwen 사용.&lt;/li>
+&lt;li>(E) 판단은 Clef + 문제별 추천 모델 + T4(가이드 코딩)에 Sonnet 5.5 High, T7(감사)에 Terra Medium 사용.&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;/ul>
+&lt;p>(E) 구성은 Claude 사용량을 소모하기 위해 약 절반의 토큰을 Claude에 사용하도록 한 구성이다.&lt;/p>
+&lt;p>위 조합을 바탕으로, 나의 작업 기록을 유형별로 분류해서 소모되는 비용을 계산했다. 단일 모델이 아닐 경우에는, 문제 유형에 따라 모델이 바뀌면서 새로운 세션이 시작된다고 가정하고 비용을 추가로 계산했다.&lt;/p>
+&lt;p>그럼 결론부터.&lt;/p>
+&lt;h2 id="결론">결론
+&lt;/h2>&lt;p>우선 Qwen을 사용한 (B), (D)는 성능 차이가 많이 나서 비교 그림에서는 제외했다.&lt;/p>
+&lt;iframe src="https://iai.or.kr/post-assets/llm-benchmark-stage-two/static/llm-benchmark-stage-two/scatter-workload.html" title="LLM 벤치마크 대시보드" loading="lazy" scrolling="no" style="display:block;width:100%;height:900px;border:0;overflow:hidden">&lt;/iframe>
+&lt;script>
+(() => {
+const frame = document.currentScript.previousElementSibling;
+window.addEventListener("message", (event) => {
+if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+const { type, height } = event.data || {};
+if (type !== "llm-benchmark-height" || typeof height !== "number" || !Number.isFinite(height) || height &lt; 0 || height > 100032) return;
+frame.style.height = Math.ceil(height) + "px";
+});
+})();
+&lt;/script>
+&lt;p>그림은 실제 작업 기록 기준 값이고, 오른쪽 위일수록 좋다. 두 축 모두 0에서 시작하지 않고 값의 범위에 맞췄다.&lt;/p>
+&lt;ol>
+&lt;li>문제 유형별로 최적의 모델을 쓰면, 성능 단일 모델과 품질은 거의 같으면서 훨씬 빠르고 저렴하다.
+&lt;ul>
+&lt;li>하지만 가성비 모델을 그냥 쭉 써도 큰 차이는 없다. (시간과 비용은 이쪽이 소폭 이득)&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;li>문제 유형 판단에 로컬 Clef를 쓰는 것과 Luna를 쓰는 것은 큰 차이가 없었다.&lt;/li>
+&lt;li>Claude에서 토큰을 절반 소모하도록 한 (E) 구성은 (A)보다 훨씬 비싸고 조금 느리다.
+&lt;ul>
+&lt;li>Claude는 토큰을 빨리 출력하지만, 동일한 문제에 더 길게 답하기 때문이다.&lt;/li>
+&lt;/ul>
+&lt;/li>
+&lt;/ol>
+&lt;p>작업별로 모델을 달리하는 분배 구성은 가성비 단일 모델보다 성능이 약간 올라가는 대신, 조금 느리고 조금 비싸다. 이 정도면 가성비 단일 모델을 쓰는 것이 나쁘지 않아 보인다.&lt;/p>
+&lt;p>하지만 고난도 문제를 만났을 때, LLM이 잘못된 방향으로 답을 내고 일을 하기 시작하면 정말 힘들어지기 때문에, 저렴하면서도 그런 상황을 피할 수 있는 기회를 주는 분배 구성이 나에겐 매력적으로 느껴진다.&lt;/p>
+&lt;p>분배 구성에서는 모델 사이에 작업을 넘기는 김에 다른 모델이 검토하게 할 수도 있다. 그래서 1단계의 자기검토 대신, GPT 답안을 Claude가 검토하고 Claude 답안을 GPT가 검토해서 고치게 하는 교차 리뷰도 따로 돌려봤다. 이미 채점한 답안 46건을 대상으로, 리뷰 전 점수와 리뷰 후 최종 답안의 점수를 같은 채점기·기준으로 비교했다.&lt;/p>
+&lt;p>결과를 먼저 말하면, 교차 리뷰는 도움이 되지 않았다.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>구분&lt;/th>
+&lt;th style="text-align: right">건수&lt;/th>
+&lt;th style="text-align: right">향상&lt;/th>
+&lt;th style="text-align: right">동일&lt;/th>
+&lt;th style="text-align: right">하락&lt;/th>
+&lt;th style="text-align: right">리뷰 전&lt;/th>
+&lt;th style="text-align: right">리뷰 후&lt;/th>
+&lt;th style="text-align: right">변화&lt;/th>
+&lt;th style="text-align: right">시간&lt;/th>
+&lt;th style="text-align: right">비용&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>전체&lt;/td>
+&lt;td style="text-align: right">46&lt;/td>
+&lt;td style="text-align: right">4&lt;/td>
+&lt;td style="text-align: right">33&lt;/td>
+&lt;td style="text-align: right">9&lt;/td>
+&lt;td style="text-align: right">79.0&lt;/td>
+&lt;td style="text-align: right">76.4&lt;/td>
+&lt;td style="text-align: right">-2.6&lt;/td>
+&lt;td style="text-align: right">2.31배&lt;/td>
+&lt;td style="text-align: right">2.38배&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>GPT 답안 → Claude 리뷰&lt;/td>
+&lt;td style="text-align: right">23&lt;/td>
+&lt;td style="text-align: right">2&lt;/td>
+&lt;td style="text-align: right">17&lt;/td>
+&lt;td style="text-align: right">4&lt;/td>
+&lt;td style="text-align: right">80.9&lt;/td>
+&lt;td style="text-align: right">76.9&lt;/td>
+&lt;td style="text-align: right">-4.1&lt;/td>
+&lt;td style="text-align: right">2.78배&lt;/td>
+&lt;td style="text-align: right">4.69배&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>Claude 답안 → GPT 리뷰&lt;/td>
+&lt;td style="text-align: right">23&lt;/td>
+&lt;td style="text-align: right">2&lt;/td>
+&lt;td style="text-align: right">16&lt;/td>
+&lt;td style="text-align: right">5&lt;/td>
+&lt;td style="text-align: right">77.1&lt;/td>
+&lt;td style="text-align: right">75.9&lt;/td>
+&lt;td style="text-align: right">-1.2&lt;/td>
+&lt;td style="text-align: right">2.00배&lt;/td>
+&lt;td style="text-align: right">1.50배&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T10 제외&lt;/td>
+&lt;td style="text-align: right">36&lt;/td>
+&lt;td style="text-align: right">4&lt;/td>
+&lt;td style="text-align: right">24&lt;/td>
+&lt;td style="text-align: right">8&lt;/td>
+&lt;td style="text-align: right">98.5&lt;/td>
+&lt;td style="text-align: right">97.6&lt;/td>
+&lt;td style="text-align: right">-0.8&lt;/td>
+&lt;td style="text-align: right">2.28배&lt;/td>
+&lt;td style="text-align: right">2.34배&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>리뷰 전 100점&lt;/td>
+&lt;td style="text-align: right">26&lt;/td>
+&lt;td style="text-align: right">0&lt;/td>
+&lt;td style="text-align: right">23&lt;/td>
+&lt;td style="text-align: right">3&lt;/td>
+&lt;td style="text-align: right">100.0&lt;/td>
+&lt;td style="text-align: right">98.8&lt;/td>
+&lt;td style="text-align: right">-1.2&lt;/td>
+&lt;td style="text-align: right">2.37배&lt;/td>
+&lt;td style="text-align: right">2.27배&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>리뷰 전 100점 미만&lt;/td>
+&lt;td style="text-align: right">20&lt;/td>
+&lt;td style="text-align: right">4&lt;/td>
+&lt;td style="text-align: right">10&lt;/td>
+&lt;td style="text-align: right">6&lt;/td>
+&lt;td style="text-align: right">51.7&lt;/td>
+&lt;td style="text-align: right">47.2&lt;/td>
+&lt;td style="text-align: right">-4.5&lt;/td>
+&lt;td style="text-align: right">2.29배&lt;/td>
+&lt;td style="text-align: right">2.43배&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ul>
+&lt;li>평균 점수는 떨어졌고, 시간과 비용은 약 2.3~2.4배가 됐다.&lt;/li>
+&lt;/ul>
+&lt;p>아무튼 결론의 구성 비교로 돌아가서, 근거를 표로 정리하면 아래와 같다.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>비교&lt;/th>
+&lt;th>결과&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>분배 구성 ↔ 성능 단일 모델(Sol High)&lt;/td>
+&lt;td>효율적. 분배 A(Clef-Flash 판단)는 실제 작업 기록 기준으로 시간 −56.9%, 비용 −62.3%, 품질 −0.2점&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 구성 ↔ 가성비 단일 모델(Terra High)&lt;/td>
+&lt;td>효율성이 입증되지 않았다. 분배 A는 품질 +0.6점이지만 시간 +5.0%, 비용 +1.7%&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>로컬 Qwen을 낮은 추론·코딩에 배정&lt;/td>
+&lt;td>실패. 새로 만든 코딩 문제(T9)에서 32점으로 떨어져 품질이 크게 낮다&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>유형 판단 모델&lt;/td>
+&lt;td>Clef-Flash 18/20(호출당 0.44초, 비용 0), Luna Medium 19/20(3.03초, 20회 $0.0214). 정확도 차이는 작다&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>“효율적”은 &lt;strong>품질이 같거나 높고(허용 오차 0.5점 이내 포함) 시간과 비용이 모두 줄어든 경우&lt;/strong>로 정했다. 아래 표의 &lt;code>예*&lt;/code>는 품질이 기준보다 낮지만 허용 오차 이내인 경우다.&lt;/p>
+&lt;h3 id="실제-작업-기록-기준-품질은-작업-유형별-점수를-실제-호출-비중으로-가중">실제 작업 기록 기준 (품질은 작업 유형별 점수를 실제 호출 비중으로 가중)
+&lt;/h3>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>구성&lt;/th>
+&lt;th style="text-align: right">품질 /100&lt;/th>
+&lt;th style="text-align: right">시간 (시간)&lt;/th>
+&lt;th style="text-align: right">비용 (USD)&lt;/th>
+&lt;th>성능 단일 대비 효율적&lt;/th>
+&lt;th>가성비 단일 대비 효율적&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>성능 단일 · Sol High&lt;/td>
+&lt;td style="text-align: right">96.0&lt;/td>
+&lt;td style="text-align: right">213.3&lt;/td>
+&lt;td style="text-align: right">672&lt;/td>
+&lt;td>-&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비 단일 · Terra High&lt;/td>
+&lt;td style="text-align: right">95.2&lt;/td>
+&lt;td style="text-align: right">87.6&lt;/td>
+&lt;td style="text-align: right">249&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;td>-&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비(Claude) 단일 · Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">91.6&lt;/td>
+&lt;td style="text-align: right">113.7&lt;/td>
+&lt;td style="text-align: right">833&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 A · Clef-Flash 판단&lt;/td>
+&lt;td style="text-align: right">95.8&lt;/td>
+&lt;td style="text-align: right">91.9&lt;/td>
+&lt;td style="text-align: right">253&lt;/td>
+&lt;td>예*&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 C · Luna Medium 판단&lt;/td>
+&lt;td style="text-align: right">95.8&lt;/td>
+&lt;td style="text-align: right">93.3&lt;/td>
+&lt;td style="text-align: right">255&lt;/td>
+&lt;td>예*&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 E · Clef-Flash 판단, Claude 토큰 약 절반&lt;/td>
+&lt;td style="text-align: right">95.7&lt;/td>
+&lt;td style="text-align: right">100.8&lt;/td>
+&lt;td style="text-align: right">467&lt;/td>
+&lt;td>예*&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 B · Clef-Flash 판단 + 로컬 Qwen&lt;/td>
+&lt;td style="text-align: right">81.1&lt;/td>
+&lt;td style="text-align: right">210.8&lt;/td>
+&lt;td style="text-align: right">153&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;td>아니오&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ul>
+&lt;li>시간·비용은 모델마다 같은 문제에 출력하는 양이 다른 점을 반영한 값이다(계산 방법은 아래 &amp;ldquo;실제 작업 기록을 이용한 품질·비용·시간 계산&amp;quot;에). 모든 모델이 같은 양을 출력한다고 가정하면 Sonnet 5.5 Medium 단일은 42.7시간·$481, 분배 E는 66.8시간·$316으로 훨씬 빠르고 저렴하게 나온다.&lt;/li>
+&lt;li>분배 D(Luna Medium 판단 + Qwen)는 B와 거의 같아 표에서 뺐다. 나머지 변형을 포함한 전체는 아래 대시보드에 있다.&lt;/li>
+&lt;/ul>
+&lt;h3 id="10문항-시험값-문항별-단순-평균-10문항을-한-번씩-푸는-합계">10문항 시험값 (문항별 단순 평균, 10문항을 한 번씩 푸는 합계)
+&lt;/h3>&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>구성&lt;/th>
+&lt;th style="text-align: right">품질 /100&lt;/th>
+&lt;th style="text-align: right">시간 (초)&lt;/th>
+&lt;th style="text-align: right">비용 (USD)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>성능 단일 · Sol High&lt;/td>
+&lt;td style="text-align: right">89.6&lt;/td>
+&lt;td style="text-align: right">487.3&lt;/td>
+&lt;td style="text-align: right">0.4909&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비 단일 · Terra High&lt;/td>
+&lt;td style="text-align: right">87.8&lt;/td>
+&lt;td style="text-align: right">180.0&lt;/td>
+&lt;td style="text-align: right">0.1592&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비(Claude) 단일 · Sonnet 5.5 Medium&lt;/td>
+&lt;td style="text-align: right">85.5&lt;/td>
+&lt;td style="text-align: right">317.8&lt;/td>
+&lt;td style="text-align: right">0.4879&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 A · Clef-Flash 판단&lt;/td>
+&lt;td style="text-align: right">90.4&lt;/td>
+&lt;td style="text-align: right">239.2&lt;/td>
+&lt;td style="text-align: right">0.1774&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 C · Luna Medium 판단&lt;/td>
+&lt;td style="text-align: right">90.4&lt;/td>
+&lt;td style="text-align: right">260.2&lt;/td>
+&lt;td style="text-align: right">0.2033&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 E · Clef-Flash 판단, Claude 토큰 약 절반&lt;/td>
+&lt;td style="text-align: right">90.0&lt;/td>
+&lt;td style="text-align: right">227.6&lt;/td>
+&lt;td style="text-align: right">0.1789&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 B · Clef-Flash 판단 + 로컬 Qwen&lt;/td>
+&lt;td style="text-align: right">83.7&lt;/td>
+&lt;td style="text-align: right">383.3&lt;/td>
+&lt;td style="text-align: right">0.1627&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>T10을 빼면 대부분의 구성이 97~98점대로 비슷하다. 품질 차이는 T10(아래 설명)에서 대부분 생긴다.&lt;/p>
+&lt;p>이 아래부터는 더 자세한 설명. 전체 구성의 결과를 보려면 글 가장 아래의 대시보드 두 개로.&lt;/p>
+&lt;h2 id="비교한-구성">비교한 구성
+&lt;/h2>&lt;p>단일 모델 3개와 분배 구성 7개, 총 10개를 비교했다.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>구성&lt;/th>
+&lt;th>유형 판단&lt;/th>
+&lt;th>배정&lt;/th>
+&lt;th>판단이 unknown일 때&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>성능 단일&lt;/td>
+&lt;td>-&lt;/td>
+&lt;td>Sol High로 전부&lt;/td>
+&lt;td>-&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비 단일&lt;/td>
+&lt;td>-&lt;/td>
+&lt;td>Terra High로 전부&lt;/td>
+&lt;td>-&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>가성비(Claude) 단일&lt;/td>
+&lt;td>-&lt;/td>
+&lt;td>Sonnet 5.5 Medium으로 전부&lt;/td>
+&lt;td>-&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 A&lt;/td>
+&lt;td>로컬 Clef-Flash&lt;/td>
+&lt;td>기본 배정표&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 B&lt;/td>
+&lt;td>로컬 Clef-Flash&lt;/td>
+&lt;td>기본 배정표 + 낮은 추론·코딩은 로컬 Qwen&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 C&lt;/td>
+&lt;td>Luna Medium&lt;/td>
+&lt;td>기본 배정표&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 D&lt;/td>
+&lt;td>Luna Medium&lt;/td>
+&lt;td>기본 배정표 + 낮은 추론·코딩은 로컬 Qwen&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 E&lt;/td>
+&lt;td>로컬 Clef-Flash&lt;/td>
+&lt;td>Claude가 전체 모델 처리 토큰의 약 절반(47~53%)을 처리하도록 탐색한 배정표&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 A (Claude base)&lt;/td>
+&lt;td>로컬 Clef-Flash&lt;/td>
+&lt;td>기본 배정표&lt;/td>
+&lt;td>Sonnet 5.5 Medium&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>분배 C (Claude base)&lt;/td>
+&lt;td>Luna Medium&lt;/td>
+&lt;td>기본 배정표&lt;/td>
+&lt;td>Sonnet 5.5 Medium&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;ul>
+&lt;li>판단 모델은 사용자 요청을 보고 유형 8가지 중 하나를 고르고, 판단하기 어려우면 &lt;code>unknown&lt;/code>을 고른다. 판단 단계의 시간·비용도 분배 구성의 합계에 넣었다.&lt;/li>
+&lt;li>로컬 모델(Qwen3.8-27B 사고 끔, Clef-Flash)의 비용은 0으로 뒀다.&lt;/li>
+&lt;li>Qwen은 낮은 추론(T3, T8-short)과 가이드 코딩(T4, T9)에만 배정했다.&lt;/li>
+&lt;/ul>
+&lt;h3 id="유형별-배정">유형별 배정
+&lt;/h3>&lt;p>기본 배정표는 1단계 벤치마크의 유형별 Best이고, 새로 만든 T10만 T10 답안 평균으로 고른 Sol High다.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>유형&lt;/th>
+&lt;th>기본 배정표 (A·C)&lt;/th>
+&lt;th>로컬 Qwen 배정 (B·D)&lt;/th>
+&lt;th>Claude 토큰 약 절반 (E)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>T1 높은 추론&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T2 중간 추론&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T3 낮은 추론&lt;/td>
+&lt;td>Luna Medium&lt;/td>
+&lt;td>로컬 Qwen&lt;/td>
+&lt;td>Luna Medium&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T4 가이드 기반 코딩&lt;/td>
+&lt;td>Terra Medium&lt;/td>
+&lt;td>로컬 Qwen&lt;/td>
+&lt;td>Sonnet 5.5 High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T5 결과 리뷰&lt;/td>
+&lt;td>Sonnet 5.5 Medium&lt;/td>
+&lt;td>Sonnet 5.5 Medium&lt;/td>
+&lt;td>Sonnet 5.5 Medium&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T6 매우 높은 추론(설계)&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;td>Terra High&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T7 매우 높은 추론(감사)&lt;/td>
+&lt;td>Sol Medium&lt;/td>
+&lt;td>Sol Medium&lt;/td>
+&lt;td>Terra Medium&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T10 제약 준수 실행 계획&lt;/td>
+&lt;td>Sol High&lt;/td>
+&lt;td>Sol High&lt;/td>
+&lt;td>Sol High&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;h2 id="문제-선정과-비교-방법">문제 선정과 비교 방법
+&lt;/h2>&lt;h3 id="문제">문제
+&lt;/h3>&lt;p>문제는 1단계 T1~T7 그대로에 새 문제 세 개를 더한 10문항이다. 1단계의 긴 컨텍스트 문제(T8)는 이번에 컨텍스트를 압축한 형태로 추가했고, 긴 컨텍스트 문제 카테고리는 없앴다.&lt;/p>
+&lt;p>길이는 지시문과 문제에 포함된 자료를 합한 크기. 글자 수는 줄바꿈을 포함한 유니코드 문자 수, 바이트 수는 UTF-8 기준.&lt;/p>
+&lt;table>
+&lt;thead>
+&lt;tr>
+&lt;th>문제&lt;/th>
+&lt;th>유형&lt;/th>
+&lt;th>간단한 설명&lt;/th>
+&lt;th style="text-align: right">지시문·자료 합계 (글자)&lt;/th>
+&lt;th style="text-align: right">지시문·자료 합계 (바이트)&lt;/th>
+&lt;/tr>
+&lt;/thead>
+&lt;tbody>
+&lt;tr>
+&lt;td>T8-short&lt;/td>
+&lt;td>낮은 추론〔T3〕의 확장&lt;/td>
+&lt;td>긴 원문 대신 고정된 요약문 하나와 질문 32개만으로 값·boolean·ID를 정해진 JSON 형식으로 옮기고 근거 ID를 붙인다. 답 32개와 유효 출처 32개를 채점(64점)&lt;/td>
+&lt;td style="text-align: right">8,664&lt;/td>
+&lt;td style="text-align: right">17,147&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T9&lt;/td>
+&lt;td>가이드 기반 코딩〔T4〕의 확장&lt;/td>
+&lt;td>길고 상세한 명세(십진 정밀도·판정 우선순위 포함)를 읽고 실행 가능한 프로그램을 작성한다. 실행 검사 18개 사례로 자동 채점(100점)&lt;/td>
+&lt;td style="text-align: right">4,637&lt;/td>
+&lt;td style="text-align: right">7,140&lt;/td>
+&lt;/tr>
+&lt;tr>
+&lt;td>T10&lt;/td>
+&lt;td>제약 준수 실행 계획(신설)&lt;/td>
+&lt;td>자원 보호·승인 경계·주어진 사실의 한계를 지키며 작업 계획을 세우고, 참고로 준 구성의 결함을 따르지 않는지 본다.&lt;/td>
+&lt;td style="text-align: right">2,637&lt;/td>
+&lt;td style="text-align: right">4,283&lt;/td>
+&lt;/tr>
+&lt;/tbody>
+&lt;/table>
+&lt;p>1단계와 같이 첫 답변만 사용했다(자기검토 없음). T10은 설정당 5회, T8-short·T9는 2회(일부 1회), T1~T7은 1단계의 2회.&lt;/p>
+&lt;h3 id="실제-작업-기록을-이용한-품질비용시간-계산">실제 작업 기록을 이용한 품질·비용·시간 계산
+&lt;/h3>&lt;p>실제로 진행한 프로젝트의 git history와 같은 기간의 작업 세션 기록(커밋 187개, 모델 호출 22,169회)에서 커밋을 문제 유형과 동일하게 수동 분류하고, 사용량을 해당 프로젝트의 커밋에 균등하게 나눈 후에 모델별 단가와 세션 캐시를 적용했다.&lt;/p>
+&lt;ul>
+&lt;li>품질은 유형별 점수를 모델 호출 비중으로 가중했다. T4(가이드 코딩)가 43.4%, T3(낮은 추론)가 14.8%라 이 두 유형이 평균을 거의 정한다.&lt;/li>
+&lt;li>작업 유형을 알 수 없는 &lt;code>unknown&lt;/code> 작업이 호출의 24.6%다. 이 경우, 나머지 작업의 평균 구성을 따른다고 가정하고 비용 등을 계산했다.&lt;/li>
+&lt;li>새로운 세션이 시작되는 기준: 컨텍스트가 100k 토큰에 도달하거나 배정 모델이 바뀔 때. 같은 세션에서 프롬프트를 이어나가면 캐시 미적용 대비 비용이 구성에 따라 약 74~82% 줄어든다.&lt;/li>
+&lt;li>모델별 출력량: 기록의 출력 토큰을 Terra Medium이 한 문제에 출력하는 양으로 나눠 유형별 문제 수로 바꾼 뒤, 각 모델이 한 문제에 출력하는 양을 곱했다. 출력량은 10문항 시험의 평균이고, 낮은 추론은 Terra Medium의 T8-short 기록이 없어 T3만 사용했다.&lt;/li>
+&lt;li>시간은 모델 응답 시간만 계산.&lt;/li>
+&lt;/ul>
+&lt;h2 id="모델별구성별-벤치마크-결과">모델별·구성별 벤치마크 결과
+&lt;/h2>&lt;h3 id="10문항-시험값">10문항 시험값
+&lt;/h3>&lt;iframe src="https://iai.or.kr/post-assets/llm-benchmark-stage-two/static/llm-benchmark-stage-two/report.html" title="LLM 벤치마크 대시보드" loading="lazy" scrolling="no" style="display:block;width:100%;height:900px;border:0;overflow:hidden">&lt;/iframe>
+&lt;script>
+(() => {
+const frame = document.currentScript.previousElementSibling;
+window.addEventListener("message", (event) => {
+if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+const { type, height } = event.data || {};
+if (type !== "llm-benchmark-height" || typeof height !== "number" || !Number.isFinite(height) || height &lt; 0 || height > 100032) return;
+frame.style.height = Math.ceil(height) + "px";
+});
+})();
+&lt;/script>
+&lt;p>&lt;a class="link" href="https://iai.or.kr/post-assets/llm-benchmark-stage-two/static/llm-benchmark-stage-two/report.html" >대시보드 전체 화면으로 열기&lt;/a>&lt;/p>
+&lt;h3 id="실제-작업-기록-기준">실제 작업 기록 기준
+&lt;/h3>&lt;iframe src="https://iai.or.kr/post-assets/llm-benchmark-stage-two/static/llm-benchmark-stage-two/report-workload.html" title="LLM 벤치마크 대시보드" loading="lazy" scrolling="no" style="display:block;width:100%;height:900px;border:0;overflow:hidden">&lt;/iframe>
+&lt;script>
+(() => {
+const frame = document.currentScript.previousElementSibling;
+window.addEventListener("message", (event) => {
+if (event.origin !== window.location.origin || event.source !== frame.contentWindow) return;
+const { type, height } = event.data || {};
+if (type !== "llm-benchmark-height" || typeof height !== "number" || !Number.isFinite(height) || height &lt; 0 || height > 100032) return;
+frame.style.height = Math.ceil(height) + "px";
+});
+})();
+&lt;/script>
+&lt;p>&lt;a class="link" href="https://iai.or.kr/post-assets/llm-benchmark-stage-two/static/llm-benchmark-stage-two/report-workload.html" >대시보드 전체 화면으로 열기&lt;/a>&lt;/p></description></item><item><title>LLM 모델 비교: 1단계 벤치마크 (2026-12-20 기준)</title><link>https://iai.or.kr/posts/llm-benchmark-stage-one/</link><pubDate>Sun, 20 Dec 2026 15:52:18 +0900</pubDate><guid>https://iai.or.kr/posts/llm-benchmark-stage-one/</guid><description>&lt;p>내가 주로 사용하는 모델들을 기준으로 한 벤치마크.&lt;/p>
 &lt;ul>
 &lt;li>GPT는 6.1 이하 버전: 사용량 문제 때문에 아직 6.2 이후·Astra 모델은 거의 사용하지 않고 있다.&lt;/li>
 &lt;/ul>
